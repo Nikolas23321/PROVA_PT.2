@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Lista de Músicas - Sistema de Catálogo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/lista.css' %}">
+{% endblock %}
+
+{% block active_lista %}active{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <div class="breadcrumb">
+        <a href="{% url 'dashboard' %}">Início</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">Lista de Músicas</span>
+    </div>
+    <h2 class="page-title">Lista de Músicas</h2>
+</div>
+
+<div class="list-controls">
+    <div class="search-box-container">
+        <input type="text" class="search-box" placeholder="🔍 Buscar músicas...">
+    </div>
+    <button class="btn btn-primary btn-add">
+        <span class="btn-icon">➕</span>
+        Adicionar Nova
+    </button>
+</div>
+
+<div class="items-container">
+    
+    <div class="item-card">
+        <div class="item-content">
+            <div class="item-header">
+                <h3 class="item-title">SINGLE LADIES (PUT A RING ON IT)</h3>
+                <span class="item-badge">Pop / R&B</span>
+            </div>
+            <p class="item-description">Álbum: I Am... Sasha Fierce</p>
+            <div class="item-meta">
+                <span class="meta-item">📅 2008</span>
+                <span class="meta-item">👤 Beyoncé</span>
+            </div>
+        </div>
+        <div class="item-actions">
+            <a href="{% url 'musicas:detalhe' %}?slug=single-ladies" class="btn-action btn-view" title="Ver detalhes">
+                <span>👁️</span>
+            </a>
+            <a href="#" class="btn-action btn-edit" title="Editar">
+                <span>✏️</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="item-card">
+        <div class="item-content">
+            <div class="item-header">
+                <h3 class="item-title">HALO</h3>
+                <span class="item-badge">Pop / Pop-Rock</span>
+            </div>
+            <p class="item-description">Álbum: I Am... Sasha Fierce</p>
+            <div class="item-meta">
+                <span class="meta-item">📅 2008</span>
+                <span class="meta-item">👤 Beyoncé</span>
+            </div>
+        </div>
+        <div class="item-actions">
+            <a href="{% url 'musicas:detalhe' %}?slug=halo" class="btn-action btn-view" title="Ver detalhes">
+                <span>👁️</span>
+            </a>
+            <a href="#" class="btn-action btn-edit" title="Editar">
+                <span>✏️</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="item-card">
+        <div class="item-content">
+            <div class="item-header">
+                <h3 class="item-title">CRAZY IN LOVE</h3>
+                <span class="item-badge">R&B / Hip-Hop</span>
+            </div>
+            <p class="item-description">Álbum: Dangerously in Love</p>
+            <div class="item-meta">
+                <span class="meta-item">📅 2003</span>
+                <span class="meta-item">👤 Beyoncé</span>
+            </div>
+        </div>
+        <div class="item-actions">
+            <a href="{% url 'musicas:detalhe' %}?slug=crazy-in-love" class="btn-action btn-view" title="Ver detalhes">
+                <span>👁️</span>
+            </a>
+            <a href="#" class="btn-action btn-edit" title="Editar">
+                <span>✏️</span>
+            </a>
+        </div>
+    </div>
+
+    {% for musica in musicas %}
+    <div class="item-card">
+        <div class="item-content">
+            <div class="item-header">
+                <h3 class="item-title">{{ musica.titulo }}</h3>
+                <span class="item-badge">{{ musica.categoria }}</span>
+            </div>
+            <p class="item-description">{{ musica.descricao }}</p>
+            <div class="item-meta">
+                <span class="meta-item">📅 {{ musica.data_criacao|date:"Y" }}</span>
+                <span class="meta-item">👤 {{ musica.autor }}</span>
+            </div>
+        </div>
+        <div class="item-actions">
+            <a href="{% url 'musicas:detalhe' %}" class="btn-action btn-view" title="Ver detalhes">
+                <span>👁️</span>
+            </a>
+            <a href="#" class="btn-action btn-edit" title="Editar">
+                <span>✏️</span>
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}
